@@ -104,15 +104,7 @@ watchEffect(() => {
 
   <!-- content -->
   <span class="relative flex items-center gap-2">
-    <span
-      class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-white/15 ring-1 ring-white/20"
-      aria-hidden="true"
-    >
-      <!-- icon (simple) -->
-      <svg viewBox="0 0 24 24" class="h-4 w-4 fill-white">
-        <path d="M7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"></path>
-      </svg>
-    </span>
+    
 
     <span>{{ isReserving ? 'Redirection…' : 'Réserver' }}</span>
 
