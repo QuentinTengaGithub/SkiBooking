@@ -31,7 +31,7 @@
       </div>
     </header>
 
-    <main class="w-full py-6 sm:py-8 lg:py-10">
+    <main class="px-4 pb-8 lg:pb-10">
       <slot />
     </main>
   </div>
