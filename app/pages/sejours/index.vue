@@ -36,38 +36,49 @@ const { data, pending, error, refresh } = await useFetch<{ items: Sejour[]; tota
 </script>
 
 <template>
-  <div class="space-y-6">
-    <div class="flex items-end gap-3">
-      <div class="flex-1">
-        <label class="text-sm text-slate-600">Recherche</label>
-        <input v-model="filters.q" class="mt-1 w-full rounded border px-3 py-2" placeholder="Val Thorens, chalet..." />
+  <section class="w-full">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="space-y-6">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end">
+          <div class="flex-1">
+            <label class="text-sm text-slate-600">Recherche</label>
+            <input
+              v-model="filters.q"
+              class="mt-1 w-full rounded border px-3 py-2"
+              placeholder="Val Thorens, chalet..."
+            />
+          </div>
+
+          <div class="w-full md:w-56">
+            <label class="text-sm text-slate-600">Région</label>
+            <select v-model="filters.region" class="mt-1 w-full rounded border px-3 py-2">
+              <option value="">Toutes</option>
+              <option>Alpes</option>
+              <option>Pyrénées</option>
+              <option>Jura</option>
+              <option>Vosges</option>
+            </select>
+          </div>
+
+          <button
+            class="w-full rounded bg-blue-600 px-4 py-2 text-white md:w-auto"
+            @click="page = 1; refresh()"
+          >
+            Filtrer
+          </button>
+        </div>
+
+        <p v-if="pending">Chargement…</p>
+        <p v-else-if="error" class="text-red-600">Erreur: {{ error.message }}</p>
+
+        <div v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <SejourCard
+            v-for="s in data?.items || []"
+            :key="s.id"
+            :sejour="s"
+          />
+        </div>
       </div>
-
-      <div>
-        <label class="text-sm text-slate-600">Région</label>
-        <select v-model="filters.region" class="mt-1 rounded border px-3 py-2">
-          <option value="">Toutes</option>
-          <option>Alpes</option>
-          <option>Pyrénées</option>
-          <option>Jura</option>
-          <option>Vosges</option>
-        </select>
-      </div>
-
-      <button class="rounded bg-blue-600 px-4 py-2 text-white" @click="page = 1; refresh()">
-        Filtrer
-      </button>
     </div>
-
-    <p v-if="pending">Chargement…</p>
-    <p v-else-if="error" class="text-red-600">Erreur: {{ error.message }}</p>
-
-    <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <SejourCard
-        v-for="s in data?.items || []"
-        :key="s.id"
-        :sejour="s"
-      />
-    </div>
-  </div>
+  </section>
 </template>

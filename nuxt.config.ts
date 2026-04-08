@@ -7,6 +7,9 @@ export default defineNuxtConfig({
           name: 'description',
           content: 'Plateforme de réservation de séjours de ski'
         }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
       ]
     }
   },
