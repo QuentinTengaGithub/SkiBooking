@@ -1,5 +1,6 @@
 import { SEJOURS } from '../data/sejours'
 import { getCoverUrl } from '../utils/unsplash'
+import type { SejoursResponse } from '../../shared/types/sejour'
 
 export default defineEventHandler(async (event) => {
   const q = getQuery(event)
@@ -36,5 +37,12 @@ export default defineEventHandler(async (event) => {
     }))
   )
 
-  return { items: enriched, total, page, pageSize }
+  const response: SejoursResponse = {
+    items: enriched,
+    total,
+    page,
+    pageSize
+  }
+
+  return response
 })

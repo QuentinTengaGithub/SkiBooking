@@ -1,4 +1,5 @@
 import { SEJOURS } from '../../data/sejours'
+import type { Sejour } from '../../../shared/types/sejour'
 
 export default defineEventHandler((event) => {
   const slug = getRouterParam(event, 'slug')
@@ -6,5 +7,7 @@ export default defineEventHandler((event) => {
   if (!sejour) {
     throw createError({ statusCode: 404, statusMessage: 'Séjour introuvable' })
   }
-  return sejour
+  const response: Sejour = sejour
+
+  return response
 })

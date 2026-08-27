@@ -1,24 +1,4 @@
-export type Region = 'Alpes' | 'Pyrénées' | 'Jura' | 'Vosges'
-
-export type Sejour = {
-  id: number
-  slug: string
-  titre: string
-  station: string
-  region: Region
-  pays: 'FR'
-  descriptionCourte: string
-  descriptionLongue: string
-  prixParNuit: number
-  devise: 'EUR'
-  rating: number
-  reviewsCount: number
-  capacite: number
-  surfaceM2: number
-  amenities: string[]
-  coords: { lat: number; lng: number }
-  imageQuery: string
-}
+import type { Region, Sejour } from '../../shared/types/sejour'
 
 const STATIONS: Array<{ station: string; region: Region; coords: { lat: number; lng: number }; q: string }> = [
   { station: 'Val Thorens', region: 'Alpes', coords: { lat: 45.297, lng: 6.580 }, q: 'val thorens ski resort' },
@@ -63,13 +43,16 @@ function pickAmenities(seed: number) {
   for (let i = 0; i < AMENITIES_POOL.length && out.length < count; i++) {
     const idx = (seed + i * 3) % AMENITIES_POOL.length
     const a = AMENITIES_POOL[idx]
-    if (!out.includes(a)) out.push(a)
+
+    if (a !== undefined && !out.includes(a)) {
+      out.push(a)
+    }
   }
   return out
 }
 
 export const SEJOURS: Sejour[] = Array.from({ length: 40 }).map((_, i) => {
-  const st = STATIONS[i % STATIONS.length]
+  const st = STATIONS[i % STATIONS.length]!
   const title = TITLES[i % TITLES.length]
   const titre = `${st.station} – ${title}`
   const slug = slugify(`${st.station}-${title}-${i + 1}`)
